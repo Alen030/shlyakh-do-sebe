@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Шлях до себе — підтримка самовизначення старшокласників</title>
+  <style>
+    :root {
+      --bg: #f9f6f1;
+      --surface: #ffffff;
+      --surface-soft: #f2ece3;
+      --primary: #5e7e71;
+      --primary-hover: #4b675b;
+      --accent: #d99b7c;
+      --accent-soft: #f6e7df;
+      --blue: #6e8ca0;
+      --blue-soft: #e6eef3;
+      --text: #2d3133;
+      --text-muted: #5d6468;
+      --border: #e3dcd2;
+      --shadow: 0 8px 24px rgba(45, 49, 51, 0.06);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header & Nav */
+    header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      align-items: center;
+    }
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text);
+      padding: 0.45rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .nav-btn:hover { background: var(--surface-soft); }
+    .nav-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .nav-btn.cabinet-btn {
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .nav-btn.cabinet-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Main */
+    main {
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+      flex: 1;
+    }
+    .page-view { display: none; animation: fadeIn 0.25s ease; }
+    .page-view.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 2.5rem 2rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+      line-height: 1.25;
+    }
+    .hero p {
+      max-width: 720px;
+      margin: 0 auto 1.25rem;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+    .privacy-pill {
+      display: inline-block;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+    }
+    .section-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+    }
+    .card-num {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
+    }
+    .section-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.4rem;
+      color: var(--text);
+    }
+    .section-card p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+    .card-link {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* Subpage Header */
+    .subpage-bar {
+      display: flex;
+      gap: 0.6rem;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.6rem 1.1rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s ease;
+    }
+    .btn:hover { background: var(--primary-hover); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { background: var(--surface-soft); }
+    .btn-accent { background: var(--accent); }
+    .btn-accent:hover { background: #c48566; }
+
+    .section-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+    .section-banner h2 {
+      font-size: 1.65rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+    .note-soft {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      margin-top: 1rem;
+      font-size: 0.92rem;
+    }
+    .disclaimer-box {
+      background: var(--blue-soft);
+      border-left: 4px solid var(--blue);
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      margin: 1rem 0 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    /* Exercises */
+    .exercise-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+    .exercise-card h3 {
+      font-size: 1.15rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+    .exercise-meta {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+    .exercise-meta strong { color: var(--text); }
+    .soft-q {
+      font-style: italic;
+      color: var(--primary);
+      margin: 0.75rem 0;
+      padding-left: 0.75rem;
+      border-left: 3px solid var(--primary);
+      font-size: 0.95rem;
+    }
+    textarea, input[type="text"], select {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #fffdfb;
+      color: var(--text);
+      margin: 0.4rem 0 0.75rem;
+    }
+    textarea { min-height: 85px; resize: vertical; }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+    .save-status {
+      font-size: 0.85rem;
+      color: var(--primary);
+      margin-left: 0.6rem;
+      font-weight: 600;
+    }
+
+    /* Tabs for Audiences */
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .tab-panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+    .tab-panel.active { display: block; }
+    .tab-panel ul { padding-left: 1.25rem; }
+    .tab-panel li { margin-bottom: 0.45rem; }
+
+    /* Quizzes */
+    .quiz-item {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .quiz-item:last-child { border-bottom: none; }
+    .quiz-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.45rem;
+    }
+    .quiz-options label {
+      background: var(--surface-soft);
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .quiz-result {
+      margin-top: 1rem;
+      padding: 1rem;
+      background: var(--surface-soft);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: none;
+    }
+
+    /* Institutions */
+    .filter-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem;
+      background: var(--surface);
+      padding: 1.25rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin-bottom: 1.25rem;
+    }
+    .inst-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--blue-soft);
+      color: var(--blue);
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-right: 0.35rem;
+    }
+
+    /* Resources */
+    .resources-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 1.25rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <a class="logo" onclick="navigate('home')">🌿 Шлях до себе</a>
+    <nav id="mainNav">
+      <button class="nav-btn active" data-route="home" onclick="navigate('home')">Головна</button>
+      <button class="nav-btn" data-route="sec1" onclick="navigate('sec1')">01. Пізнаю</button>
+      <button class="nav-btn" data-route="sec2" onclick="navigate('sec2')">02. Відчуваю</button>
+      <button class="nav-btn" data-route="sec3" onclick="navigate('sec3')">03. Ставлю цілі</button>
+      <button class="nav-btn" data-route="sec4" onclick="navigate('sec4')">04. Приймаю рішення</button>
+      <button class="nav-btn" data-route="sec5" onclick="navigate('sec5')">05. Дію</button>
+      <button class="nav-btn" data-route="quizzes" onclick="navigate('quizzes')">Опитувальники</button>
+      <button class="nav-btn" data-route="institutions" onclick="navigate('institutions')">Навчальні заклади</button>
+      <button class="nav-btn cabinet-btn" data-route="cabinet" onclick="navigate('cabinet')">Мій кабінет (<span id="savedCount">0</span>)</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section id="page-home" class="page-view active">
+    <div class="hero">
+      <h1>Шлях до себе</h1>
+      <p>Практичний освітньо-психологічний простір для старшокласників, батьків і педагогів. Тут можна спокійно досліджувати власні сильні сторони, вчитися підтримувати себе в умовах війни, ставити посильні цілі та робити перші кроки до власного майбутнього.</p>
+      <span class="privacy-pill">🔒 Без реєстрації та паролів: усі нотатки зберігаються лише у вашому браузері</span>
+    </div>
+
+    <div class="cards-grid">
+      <div class="section-card" onclick="navigate('sec1')">
+        <div>
+          <div class="card-num">РОЗДІЛ 01 · КОГНІТИВНИЙ КОМПОНЕНТ</div>
+          <h3>Пізнаю</h3>
+          <p>Самопізнання, сильні сторони, цінності, реалістична оцінка можливостей та «Коло впливу».</p>
+        </div>
+        <span class="card-link">Відкрити вправи →</span>
+      </div>
+      <div class="section-card" onclick="navigate('sec2')">
+        <div>
+          <div class="card-num">РОЗДІЛ 02 · ЕМОЦІЙНИЙ КОМПОНЕНТ</div>
+          <h3>Відчуваю</h3>
+          <p>Розпізнавання емоцій, заземлення, самопідтримка й дбайливе ставлення до себе під час стресу.</p>
+        </div>
+        <span class="card-link">Відкрити вправи →</span>
+      </div>
+      <div class="section-card" onclick="navigate('sec3')">
+        <div>
+          <div class="card-num">РОЗДІЛ 03 · МОТИВАЦІЙНИЙ КОМПОНЕНТ</div>
+          <h3>Ставлю цілі</h3>
+          <p>Внутрішня мотивація, особистісно значущі цілі, маленькі перемоги та пріоритети.</p>
+        </div>
+        <span class="card-link">Відкрити вправи →</span>
+      </div>
+      <div class="section-card" onclick="navigate('sec4')">
+        <div>
+          <div class="card-num">РОЗДІЛ 04 · ВОЛЬОВИЙ КОМПОНЕНТ</div>
+          <h3>Приймаю рішення</h3>
+          <p>Матриця вибору, порівняння варіантів, правило 10–10–10 та самоорганізація без виснаження.</p>
+        </div>
+        <span class="card-link">Відкрити вправи →</span>
+      </div>
+      <div class="section-card" onclick="navigate('sec5')">
+        <div>
+          <div class="card-num">РОЗДІЛ 05 · ДІЯЛЬНІСНИЙ КОМПОНЕНТ</div>
+          <h3>Дію</h3>
+          <p>Перехід від намірів до конкретних кроків, подолання перешкод та мапа практичного досвіду.</p>
+        </div>
+        <span class="card-link">Відкрити вправи →</span>
+      </div>
+      <div class="section-card" onclick="navigate('quizzes')" style="background: var(--blue-soft);">
+        <div>
+          <div class="card-num" style="color: var(--blue);">ПРАКТИЧНІ ІНСТРУМЕНТИ</div>
+          <h3>Опитувальники та методики</h3>
+          <p>Рівень стресу, резильєнтність, інтереси, цінності та професійні схильності з підсумком у кабінеті.</p>
+        </div>
+        <span class="card-link" style="color: var(--blue);">Перейти до методик →</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: COGNITIVE -->
+  <section id="page-sec1" class="page-view">
+    <div class="subpage-bar">
+      <button class="btn btn-secondary" onclick="navigate('home')">← На головну</button>
+      <button class="btn btn-secondary" onclick="history.back()">Назад</button>
+    </div>
+    <div class="section-banner">
+      <h2>01. Пізнаю — Когнітивний компонент</h2>
+      <p>Розвиток самопізнання, реалістична оцінка власних можливостей, цінностей і життєвих перспектив. Професійне самовизначення ґрунтується передусім на особистісних пріоритетах старшокласника, а не на очікуваннях оточення.</p>
+      <div class="note-soft">💛 Усе, що ви запишете тут, — лише для вас. Ці вправи призначені для саморефлексії та не є стандартизованою діагностикою.</div>
+    </div>
+
+    <div class="exercise-card">
+      <h3>Вправа 1.1. «Мої сильні сторони в реальних ситуаціях»</h3>
+      <p class="exercise-meta"><strong>Інструкція:</strong> Згадайте 2–3 ситуації за останній рік, коли вам вдалося впоратися з непростим завданням. Коротко опишіть, що саме ви зробили і які риси вам допомогли.</p>
+      <p class="exercise-meta"><strong>Очікуваний результат:</strong> Перелік із 5–7 ваших реальних опорних якостей, підтверджених власним досвідом.</p>
+      <textarea id="ex-1-1" placeholder="Наприклад: підготував(ла) складну презентацію, підтримав(ла) молодшого брата/сестру, впорався(лась) із хвилюванням..."></textarea>
+      <p class="soft-q">Яку з цих рис ви могли б використати вже цього тижня, щоб трохи полегшити собі якусь справу?</p>
+      <button class="btn" onclick="saveExercise('ex-1-1', '1.1 Мої сильні сторони')">Зберегти в кабінет</button>
+      <span id="status-ex-1-1" class="save-status"></span>
+    </div>
+
+    <div class="exercise-card">
+      <h3>Вправа 1.2. «Коло впливу»</h3>
+      <p class="exercise-meta"><strong>Інструкція:</strong> Поділіть свої думки й переживання на дві колонки: те, що перебуває поза вашим контролем, і те, на що ви можете вплинути вже сьогодні.</p>
+      <p class="exercise-meta"><strong>Очікуваний результат:</strong> Зменшення відчуття перевантаження й чітке бачення зони власної сили.</p>
+      <div class="two-col">
+        <div>
+          <label><strong>Поза моїм контролем</strong></label>
+          <textarea id="ex-1-2a" placeholder="Новини, погода, реакції інших людей..."></textarea>
+        </div>
+        <div>
+          <label><strong>На що я можу вплинути сьогодні</strong></label>
+          <textarea id="ex-1-2b" placeholder="Мій сон, перерва на відпочинок, одне домашнє завдання..."></textarea>
+        </div>
+      </div>
+      <p class="soft-q">Яка одна маленька річ у правому стовпчику зараз найбільше підтримає вас?</p>
+      <button class="btn" onclick="saveExercisePair('ex-1-2a', 'ex-1-2b', 'ex-1-2', '1.2 Коло впливу')">Зберегти в кабінет</button>
+      <span id="status-ex-1-2" class="save-status"></span>
+    </div>
+
+    <div class="exercise-card">
+      <h3>Вправа 1.3. «Три сценарії мого майбутнього»</h3>
+      <p class="exercise-meta"><strong>Інструкція:</strong> Замість одного «ідеального плану» запишіть три реалістичні варіанти на найближчий рік: План А (бажаний), План Б (запасний) та План В (якщо обставини зміняться).</p>
+      <p class="exercise-meta"><strong>Очікуваний результат:</strong> Гнучкість мислення та зниження страху помилитися з вибором.</p>
+      <textarea id="ex-1-3" placeholder="План А: ...&#10;План Б: ...&#10;План В: ..."></textarea>
+      <p class="soft-q">Що спільного є в усіх трьох планах, що ви точно хочете зберегти?</p>
+      <button class="btn" onclick="saveExercise('ex-1-3', '1.3 Три сценарії майбутнього')">Зберегти в кабінет</button>
+      <span id="status-ex-1-3" class="save-status"></span>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab(event, 's1-t1')">Для старшокласників</button>
+      <button class="tab-btn" onclick="openTab(event, 's1-t2')">Для батьків</button>
+      <button class="tab-btn" onclick="openTab(event, 's1-t3')">Для педагогів і психологів</button>
+    </div>
+    <div id="s1-t1" class="tab-panel active">
+      <ul>
+        <li>Ведіть щоденник самопізнання або особистісне портфоліо власних досягнень.</li>
+        <li>Розглядайте кілька можливих варіантів майбутнього — план завжди можна коригувати.</li>
+        <li>Відокремлюйте те, на що ви здатні впливати, від обставин поза межами вашого контролю.</li>
+      </ul>
+    </div>
+    <div id="s1-t2" class="tab-panel">
+      <ul>
+        <li>Слухайте інтереси дитини, навіть якщо вони не збігаються з вашими очікуваннями.</li>
+        <li>Допомагайте помічати її сильні сторони у щоденних справах.</li>
+        <li>Уникайте категоричних фраз на кшталт «ти маєш обрати тільки цю професію».</li>
+      </ul>
+    </div>
+    <div id="s1-t3" class="tab-panel">
+      <ul>
+        <li>Застосовуйте профорієнтаційні методики, групові обговорення та вправи «Мої сильні сторони» і «Що для мене важливо?».</li>
+        <li>Не нав’язуйте учням готових рішень — підтримуйте їхню суб’єктну позицію.</li>
+      </ul>
+    </div>
+
+    <div class="resources-row">
+      <a class="btn btn-secondary" href="https://osvita.diia.gov.ua/professions" target="_blank" rel="noopener">Дія.Освіта — Професії ↗</a>
+      <a class="btn btn-secondary" href="https://profi.dcz.gov.ua/" target="_blank" rel="noopener">Платформа ДСЗ ↗</a>
+      <a class="btn btn-secondary" href="https://euroguidance.nqa.gov.ua/platforms/" target="_blank" rel="noopener">Euroguidance Україна ↗</a>
+    </div>
+    <div style="margin-top: 1.5rem; text-align: right;">
+      <button class="btn" onclick="navigate('sec2')">Наступний розділ: 02. Відчуваю →</button>
+    </div>
+  </section>
+
+  <!-- SECTION 2: EMOTIONAL -->
+  <section id="page-sec2" class="page-view">
+    <div class="subpage-bar">
+      <button class="btn btn-secondary" onclick="navigate('home')">← На головну</button>
+      <button class="btn btn-secondary" onclick="history.back()">Назад</button>
+    </div>
+    <div class="section-banner">
+      <h2>02. Відчуваю — Емоційний компонент</h2>
+      <p>Формування вміння розпізнавати власні переживання, регулювати емоційний стан і конструктивно долати стрес. Мета підтримки — не прибрати всі негативні переживання, а розвинути здатність давати їм дбайливу відповідь.</p>
+      <div class="note-soft">💛 Дозвольте собі паузу. Немає обов’язку завжди бути на позитиві — ваші почуття нормальні в непростих умовах.</div>
+    </div>
+
+    <div class="exercise-card">
+      <h3>Вправа 2.1. «Компас стану: назвати — прийняти — підтримати»</h3>
+      <p class="exercise-meta"><strong>Інструкція:</strong> Зупиніться на 1 хвилину й дайте три короткі відповіді: що я зараз відчуваю, де в тілі це відчувається та яка одна проста дія мені зараз потрібна.</p>
+      <p class="exercise-meta"><strong>Очікуваний результат:</strong> Перехід від автоматичного реагування до усвідомленої турботи про себе.</p>
+      <textarea id="ex-2-1" placeholder="Зараз я відчуваю... У тілі це... Мені зараз допоможе..."></textarea>
+      <p class="soft-q">Чи дозволяєте ви собі зараз просто побути в цьому стані, не вимагаючи від себе миттєвого «позитиву»?</p>
+      <button class="btn" onclick="saveExercise('ex-2-1', '2.1 Компас стану')">Зберегти в кабінет</button>
+      <span id="status-ex-2-1" class="save-status"></span>
+    </div>
+
+    <div class="exercise-card">
+      <h3>Вправа 2.2. «Техніка заземлення 5–4–3–2–1»</h3>
+      <p class="exercise-meta"><strong>Інструкція:</strong> Коли тривога наростає, повільно назвіть: 5 предметів, які бачите; 4 речі, яких можете торкнутися; 3 звуки, які чуєте; 2 запахи; 1 смак або глибокий вдих із довгим видихом.</p>
+      <p class="exercise-meta"><strong>Очікуваний результат:</strong> Швидке повернення уваги в «тут і тепер» і зниження емоційної напруги.</p>
+      <textarea id="ex-2-2" placeholder="5 бачу... 4 відчуваю на дотик... 3 чую... 2 запахи... 1 вдих/смак..."></textarea>
+      <p class="soft-q">Наскільки комфортніше стало вашому тілу зараз, навіть якщо змінилося лише трохи?</p>
+      <button class="btn" onclick="saveExercise('ex-2-2', '2.2 Заземлення 5-4-3-2-1')">Зберегти в кабінет</button>
+      <span id="status-ex-2-2" class="save-status"></span>
+    </div>
+
+    <div class="exercise-card">
+      <h3>Вправа 2.3. «Лист доброзичливому другові (до самого себе)»</h3>
+      <p class="exercise-meta"><strong>Інструкція:</strong> Якщо переживаєте через помилку або невизначеність, запишіть 3–4 речення: що б ви сказали близькому другу в такій самій ситуації? Прочитайте це як підтримку для себе.</p>
+      <p class="exercise-meta"><strong>Очікуваний результат:</strong> Пом’якшення самокритики та розвиток самоспівчуття.</p>
+      <textarea id="ex-2-3" placeholder="Дорогий(а) друже, ти маєш право на втому та помилки..."></textarea>
+      <p class="soft-q">Яке одне слово з цього листа вам хотілося б залишити собі як нагадування на завтра?</p>
+      <button class="btn" onclick="saveExercise('ex-2-3', '2.3 Лист підтримки')">Зберегти в кабінет</button>
+      <span id="status-ex-2-3" class="save-status"></span>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab(event, 's2-t1')">Для старшокласників</button>
+      <button class="tab-btn" onclick="openTab(event, 's2-t2')">Для батьків</button>
+      <button class="tab-btn" onclick="openTab(event, 's2-t3')">Для педагогів і психологів</button>
+    </div>
+    <div id="s2-t1" class="tab-panel active">
+      <ul>
+        <li>Розрізняйте власні прагнення та страхи; помилка — це частина досвіду.</li>
+        <li>Зосереджуйтеся на найближчих посильних завданнях.</li>
+      </ul>
+    </div>
+    <div id="s2-t2" class="tab-panel">
+      <ul>
+        <li>Уникайте надмірного тиску, критики та порівнянь з іншими підлітками.</li>
+        <li>Цікавтеся спершу станом дитини, а вже потім — оцінками.</li>
+      </ul>
+    </div>
+    <div id="s2-t3" class="tab-panel">
+      <ul>
+        <li>Застосовуйте дихальні та тілесно орієнтовані вправи, техніки усвідомлення емоцій.</li>
+        <li>Створюйте атмосферу, у якій учень може вільно говорити про труднощі.</li>
+      </ul>
+    </div>
+
+    <div class="resources-row">
+      <a class="btn btn-secondary" href="https://howareu.com/" target="_blank" rel="noopener">Програма «Ти як?» ↗</a>
+    </div>
+    <div style="margin-top: 1.5rem; text-align: right;">
+      <button class="btn" onclick="navigate('sec3')">Наступний розділ: 03. Ставлю цілі →</button>
+    </div>
+  </section>
+
+  <!-- SECTION 3: MOTIVATIONAL -->
+  <section id="page-sec3" class="page-view">
+    <div class="subpage-bar">
+      <button class="btn btn-secondary" onclick="navigate('home')">← На головну</button>
+      <button class="btn btn-secondary" onclick="history.back()">Назад</button>
+    </div>
+    <div class="section-banner">
+      <h2>03. Ставлю цілі — Мотиваційний компонент</h2>
+      <p>Формування внутрішньої мотивації, визначення особистісно значущих цілей і зміцнення впевненості у власних силах. З огляду на зв’язок резильєнтності з мотивацією досягнення, важливо помічати навіть маленький поступ.</p>
+    </div>
+
+    <div class="exercise-card">
+      <h3>Вправа 3.1. «Сходинки замість стрибка»</h3>
+      <p class="exercise-meta"><strong>Інструкція:</strong> Оберіть одну велику ціль, яка лякає своїм масштабом, і розбийте її на 3 маленькі посильні сходинки по 15–30 хвилин кожна.</p>
+      <p class="exercise-meta"><strong>Очікуваний результат:</strong> Перетворення абстрактного «треба» на конкретні, досяжні кроки без тиску.</p>
+      <textarea id="ex-3-1" placeholder="Велика ціль: ...&#10;Сходинка 1: ...&#10;Сходинка 2: ...&#10;Сходинка 3: ..."></textarea>
+      <p class="soft-q">Чи виглядає перша сходинка достатньо легкою, щоб зробити її вже сьогодні або завтра?</p>
+      <button class="btn" onclick="saveExercise('ex-3-1', '3.1 Сходинки замість стрибка')">Зберегти в кабінет</button>
+      <span id="status-ex-3-1" class="save-status"></span>
+    </div>
+
+    <div class="exercise-card">
+      <h3>Вправа 3.2. «Фільтр: моє чи нав’язане?»</h3>
+      <p class="exercise-meta"><strong>Інструкція:</strong> Запишіть 2–3 свої поточні цілі. Біля кожної чесно допишіть: «Чому це важливо саме для мене?».</p>
+      <p class="exercise-meta"><strong>Очікуваний результат:</strong> Більше ясності у власних мотивах і звільнення енергії від чужих сценаріїв.</p>
+      <textarea id="ex-3-2" placeholder="Ціль 1 — тому що...&#10;Ціль 2 — тому що..."></textarea>
+      <p class="soft-q">Яку свою мету вам справді цікаво досліджувати, навіть якщо на початку буде непросто?</p>
+      <button class="btn" onclick="saveExercise('ex-3-2', '3.2 Моє чи нав’язане')">Зберегти в кабінет</button>
+      <span id="status-ex-3-2" class="save-status"></span>
+    </div>
+
+    <div class="exercise-card">
+      <h3>Вправа 3.3. «Щоденник маленьких перемог»</h3>
+      <p class="exercise-meta"><strong>Інструкція:</strong> Запишіть 3 речі, які вам вдалися цього тижня (навіть зовсім невеликі).</p>
+      <p class="exercise-meta"><strong>Очікуваний результат:</strong> Зміцнення впевненості у власних силах.</p>
+      <textarea id="ex-3-3" placeholder="1. ...&#10;2. ...&#10;3. ..."></textarea>
+      <p class="soft-q">Що допомогло вам зробити ці маленькі кроки попри втому чи обставини?</p>
+      <button class="btn" onclick="saveExercise('ex-3-3', '3.3 Щоденник перемог')">Зберегти в кабінет</button>
+      <span id="status-ex-3-3" class="save-status"></span>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab(event, 's3-t1')">Для старшокласників</button>
+      <button class="tab-btn" onclick="openTab(event, 's3-t2')">Для батьків</button>
+      <button class="tab-btn" onclick="openTab(event, 's3-t3')">Для педагогів і психологів</button>
+    </div>
+    <div id="s3-t1" class="tab-panel active">
+      <ul>
+        <li>Визначайте пріоритети й діліть великі справи на маленькі кроки.</li>
+        <li>Фіксуйте власний поступ — це підживлює інтерес.</li>
+      </ul>
+    </div>
+    <div id="s3-t2" class="tab-panel">
+      <ul>
+        <li>Заохочуйте самостійність дитини, не підміняючи її рішення власними.</li>
+      </ul>
+    </div>
+    <div id="s3-t3" class="tab-panel">
+      <ul>
+        <li>Підтримуйте ініціативність школярів, надавайте вибір і створюйте ситуації успіху.</li>
+      </ul>
+    </div>
+
+    <div class="resources-row">
+      <a class="btn btn-secondary" href="https://careerhub.in.ua/" target="_blank" rel="noopener">Career Hub ↗</a>
+      <a class="btn btn-secondary" href="https://talented.education/" target="_blank" rel="noopener">Talented ↗</a>
+    </div>
+    <div style="margin-top: 1.5rem; text-align: right;">
+      <button class="btn" onclick="navigate('sec4')">Наступний розділ: 04. Приймаю рішення →</button>
+    </div>
+  </section>
+
+  <!-- SECTION 4: VOLITIONAL -->
+  <section id="page-sec4" class="page-view">
+    <div class="subpage-bar">
+      <button class="btn btn-secondary" onclick="navigate('home')">← На головну</button>
+      <button class="btn btn-secondary" onclick="history.back()">Назад</button>
+    </div>
+    <div class="section-banner">
+      <h2>04. Приймаю рішення — Вольовий компонент</h2>
+      <p>Розвиток самодисципліни, самоконтролю, відповідальності та здатності доводити розпочате до завершення з балансом між зусиллями й відпочинком.</p>
+    </div>
+
+    <div class="exercise-card">
+      <h3>Вправа 4.1. «Матриця вибору»</h3>
+      <p class="exercise-meta"><strong>Інструкція:</strong> Порівняйте два варіанти рішення (наприклад, між двома спеціальностями) за плюсами, ризиками та вашим внутрішнім відчуттям від 1 до 5.</p>
+      <p class="exercise-meta"><strong>Очікуваний результат:</strong> Спокійне, зважене порівняння без поспіху та паніки.</p>
+      <div class="two-col">
+        <div>
+          <label><strong>Варіант 1 (назва, +, ризики, відчуття 1–5)</strong></label>
+          <textarea id="ex-4-1a" placeholder="Назва: ...&#10;Плюси: ...&#10;Ризики: ...&#10;Відчуття: /5"></textarea>
+        </div>
+        <div>
+          <label><strong>Варіант 2 (назва, +, ризики, відчуття 1–5)</strong></label>
+          <textarea id="ex-4-1b" placeholder="Назва: ...&#10;Плюси: ...&#10;Ризики: ...&#10;Відчуття: /5"></textarea>
+        </div>
+      </div>
+      <p class="soft-q">Якої додаткової інформації вам ще бракує, щоб відчувати більше впевненості?</p>
+      <button class="btn" onclick="saveExercisePair('ex-4-1a', 'ex-4-1b', 'ex-4-1', '4.1 Матриця вибору')">Зберегти в кабінет</button>
+      <span id="status-ex-4-1" class="save-status"></span>
+    </div>
+
+    <div class="exercise-card">
+      <h3>Вправа 4.2. «Правило 10–10–10»</h3>
+      <p class="exercise-meta"><strong>Інструкція:</strong> Оцініть важливе рішення у трьох часових горизонтах: як я ставитимуся до нього через 10 днів, 10 місяців і 10 років?</p>
+      <p class="exercise-meta"><strong>Очікуваний результат:</strong> Ширша перспектива і зменшення страху тимчасових труднощів.</p>
+      <textarea id="ex-4-2" placeholder="Через 10 днів: ...&#10;Через 10 місяців: ...&#10;Через 10 років: ..."></textarea>
+      <p class="soft-q">Що змінюється у вашому сприйнятті цієї ситуації, якщо подивитися на неї з відстані року?</p>
+      <button class="btn" onclick="saveExercise('ex-4-2', '4.2 Правило 10-10-10')">Зберегти в кабінет</button>
+      <span id="status-ex-4-2" class="save-status"></span>
+    </div>
+
+    <div class="exercise-card">
+      <h3>Вправа 4.3. «Контракт із собою на коротку дистанцію»</h3>
+      <p class="exercise-meta"><strong>Інструкція:</strong> Сформулюйте посильну обіцянку на найближчі 3 дні за шаблоном: «Я зроблю [дія] о [час], а після цього дам собі [відпочинок]».</p>
+      <p class="exercise-meta"><strong>Очікуваний результат:</strong> Тренування самоконтролю без виснаження.</p>
+      <textarea id="ex-4-3" placeholder="Я зроблю... о... а після цього дам собі..."></textarea>
+      <p class="soft-q">Що ви зробите, якщо раптом щось піде не за планом, щоб м’яко повернутися до кроку наступного дня?</p>
+      <button class="btn" onclick="saveExercise('ex-4-3', '4.3 Контракт із собою')">Зберегти в кабінет</button>
+      <span id="status-ex-4-3" class="save-status"></span>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab(event, 's4-t1')">Для старшокласників</button>
+      <button class="tab-btn" onclick="openTab(event, 's4-t2')">Для батьків</button>
+      <button class="tab-btn" onclick="openTab(event, 's4-t3')">Для педагогів і психологів</button>
+    </div>
+    <div id="s4-t1" class="tab-panel active">
+      <ul>
+        <li>Використовуйте короткострокове планування й реалістичні терміни.</li>
+        <li>Обов’язково чергуйте навчання з відпочинком.</li>
+      </ul>
+    </div>
+    <div id="s4-t2" class="tab-panel">
+      <ul>
+        <li>Поступово передавайте підлітку відповідальність за посильні завдання.</li>
+        <li>Звертайте увагу не лише на результат, а й на докладені зусилля.</li>
+      </ul>
+    </div>
+    <div id="s4-t3" class="tab-panel">
+      <ul>
+        <li>Проводьте заняття із саморегуляції та цілепокладання.</li>
+      </ul>
+    </div>
+
+    <div class="resources-row">
+      <a class="btn btn-secondary" href="https://ed-era.com/" target="_blank" rel="noopener">EdEra ↗</a>
+    </div>
+    <div style="margin-top: 1.5rem; text-align: right;">
+      <button class="btn" onclick="navigate('sec5')">Наступний розділ: 05. Дію →</button>
+    </div>
+  </section>
+
+  <!-- SECTION 5: ACTION -->
+  <section id="page-sec5" class="page-view">
+    <div class="subpage-bar">
+      <button class="btn btn-secondary" onclick="navigate('home')">← На головну</button>
+      <button class="btn btn-secondary" onclick="history.back()">Назад</button>
+    </div>
+    <div class="section-banner">
+      <h2>05. Дію — Діяльнісний компонент</h2>
+      <p>Перехід від намірів до конкретних дій: індивідуальні плани, пошук освітніх можливостей, волонтерство, творчі й навчальні проєкти.</p>
+    </div>
+
+    <div class="exercise-card">
+      <h3>Вправа 5.1. «Правило першого мікрокроку»</h3>
+      <p class="exercise-meta"><strong>Інструкція:</strong> Оберіть одну дію, яку ви довго відкладали, і запишіть, як виглядатимуть лише перші 5 хвилин її виконання.</p>
+      <p class="exercise-meta"><strong>Очікуваний результат:</strong> Подолання стартового бар’єру та перехід від роздумів до дії.</p>
+      <textarea id="ex-5-1" placeholder="Я зроблю перші 5 хвилин: ..."></textarea>
+      <p class="soft-q">Який найменший крок на 5 хвилин ви готові зробити після закриття цієї сторінки?</p>
+      <button class="btn" onclick="saveExercise('ex-5-1', '5.1 Перший мікрокрок')">Зберегти в кабінет</button>
+      <span id="status-ex-5-1" class="save-status"></span>
+    </div>
+
+    <div class="exercise-card">
+      <h3>Вправа 5.2. «План “Якщо — то” для перешкод»</h3>
+      <p class="exercise-meta"><strong>Інструкція:</strong> Назвіть типову перешкоду (втома, брак часу, відсутність світла/інтернету) і сформулюйте просте запасне правило.</p>
+      <p class="exercise-meta"><strong>Очікуваний результат:</strong> Готовність до змін і збереження активної позиції.</p>
+      <textarea id="ex-5-2" placeholder="Якщо станеться..., то я зроблю..."></textarea>
+      <p class="soft-q">До кого ви можете звернутися по підказку або підтримку, якщо ця перешкода повториться?</p>
+      <button class="btn" onclick="saveExercise('ex-5-2', '5.2 План Якщо — то')">Зберегти в кабінет</button>
+      <span id="status-ex-5-2" class="save-status"></span>
+    </div>
+
+    <div class="exercise-card">
+      <h3>Вправа 5.3. «Мапа практичного досвіду»</h3>
+      <p class="exercise-meta"><strong>Інструкція:</strong> Запишіть 1–2 доступні способи спробувати себе в цікавій сфері протягом найближчого місяця (онлайн-курс, шкільний проєкт, волонтерство, розмова з фахівцем).</p>
+      <p class="exercise-meta"><strong>Очікуваний результат:</strong> Конкретний місток між шкільним навчанням і реальним життям.</p>
+      <textarea id="ex-5-3" placeholder="1. ...&#10;2. ..."></textarea>
+      <p class="soft-q">Який із цих способів викликає у вас найбільшу цікавість?</p>
+      <button class="btn" onclick="saveExercise('ex-5-3', '5.3 Мапа практичного досвіду')">Зберегти в кабінет</button>
+      <span id="status-ex-5-3" class="save-status"></span>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab(event, 's5-t1')">Для старшокласників</button>
+      <button class="tab-btn" onclick="openTab(event, 's5-t2')">Для батьків</button>
+      <button class="tab-btn" onclick="openTab(event, 's5-t3')">Для педагогів і психологів</button>
+    </div>
+    <div id="s5-t1" class="tab-panel active">
+      <ul>
+        <li>Складайте індивідуальні плани й самостійно шукайте освітні можливості.</li>
+        <li>Долучайтеся до волонтерських, творчих і навчальних проєктів.</li>
+      </ul>
+    </div>
+    <div id="s5-t2" class="tab-panel">
+      <ul>
+        <li>Підтримуйте участь підлітка в проєктах, клубах і пробних курсах.</li>
+      </ul>
+    </div>
+    <div id="s5-t3" class="tab-panel">
+      <ul>
+        <li>Застосовуйте проєктну діяльність, рольові ігри, моделювання життєвих ситуацій і зустрічі з представниками різних професій.</li>
+      </ul>
+    </div>
+
+    <div class="resources-row">
+      <a class="btn btn-secondary" href="https://prometheus.org.ua/" target="_blank" rel="noopener">Prometheus ↗</a>
+    </div>
+    <div style="margin-top: 1.5rem; text-align: right;">
+      <button class="btn" onclick="navigate('quizzes')">Перейти до опитувальників →</button>
+    </div>
+  </section>
+
+  <!-- QUIZZES -->
+  <section id="page-quizzes" class="page-view">
+    <div class="subpage-bar">
+      <button class="btn btn-secondary" onclick="navigate('home')">← На головну</button>
+      <button class="btn btn-secondary" onclick="history.back()">Назад</button>
+    </div>
+    <div class="section-banner">
+      <h2>Опитувальники та методики</h2>
+      <p>Добірка інтерактивних шкал для саморефлексії за п’ятьма напрямами: рівень стресу, резильєнтність, інтереси, цінності та професійна спрямованість.</p>
+    </div>
+    <div class="disclaimer-box">
+      <strong>Важливо:</strong> Ці міні-шкали призначені для самоспостереження, розвитку та обговорення з психологом або педагогом. Вони не є клінічною чи медичною діагностикою.
+    </div>
+
+    <div class="exercise-card">
+      <h3>1. Експрес-шкала сприйнятого стресу (за мотивами PSS)</h3>
+      <p class="exercise-meta">Оцініть, як часто за останній місяць ви відчували таке (0 — ніколи, 1 — іноді, 2 — часто, 3 — дуже часто):</p>
+      <div class="quiz-item">
+        <div>1. Відчуття, що ситуації виходять з-під контролю</div>
+        <div class="quiz-options">
+          <label><input type="radio" name="stress1" value="0"> 0</label>
+          <label><input type="radio" name="stress1" value="1"> 1</label>
+          <label><input type="radio" name="stress1" value="2"> 2</label>
+          <label><input type="radio" name="stress1" value="3"> 3</label>
+        </div>
+      </div>
+      <div class="quiz-item">
+        <div>2. Напруга, нервозність або втома через невизначеність</div>
+        <div class="quiz-options">
+          <label><input type="radio" name="stress2" value="0"> 0</label>
+          <label><input type="radio" name="stress2" value="1"> 1</label>
+          <label><input type="radio" name="stress2" value="2"> 2</label>
+          <label><input type="radio" name="stress2" value="3"> 3</label>
+        </div>
+      </div>
+      <div class="quiz-item">
+        <div>3. Труднощі з концентрацією на навчанні через переживання</div>
+        <div class="quiz-options">
+          <label><input type="radio" name="stress3" value="0"> 0</label>
+          <label><input type="radio" name="stress3" value="1"> 1</label>
+          <label><input type="radio" name="stress3" value="2"> 2</label>
+          <label><input type="radio" name="stress3" value="3"> 3</label>
+        </div>
+      </div>
+      <button class="btn" style="margin-top:0.75rem" onclick="calcStress()">Переглянути та зберегти результат</button>
+      <div id="res-stress" class="quiz-result"></div>
+    </div>
+
+    <div class="exercise-card">
+      <h3>2. Коротка шкала резильєнтності (за мотивами BRS)</h3>
+      <p class="exercise-meta">Оцініть твердження (1 — зовсім не про мене, 5 — точно про мене):</p>
+      <div class="quiz-item">
+        <div>1. Після складного дня я зазвичай знаходжу спосіб відновити сили</div>
+        <div class="quiz-options">
+          <label><input type="radio" name="res1" value="1"> 1</label><label><input type="radio" name="res1" value="2"> 2</label><label><input type="radio" name="res1" value="3"> 3</label><label><input type="radio" name="res1" value="4"> 4</label><label><input type="radio" name="res1" value="5"> 5</label>
+        </div>
+      </div>
+      <div class="quiz-item">
+        <div>2. Навіть коли плани змінюються, я можу адаптуватися до нових умов</div>
+        <div class="quiz-options">
+          <label><input type="radio" name="res2" value="1"> 1</label><label><input type="radio" name="res2" value="2"> 2</label><label><input type="radio" name="res2" value="3"> 3</label><label><input type="radio" name="res2" value="4"> 4</label><label><input type="radio" name="res2" value="5"> 5</label>
+        </div>
+      </div>
+      <button class="btn" style="margin-top:0.75rem" onclick="calcResilience()">Переглянути та зберегти результат</button>
+      <div id="res-resilience" class="quiz-result"></div>
+    </div>
+
+    <div class="exercise-card">
+      <h3>3. Карта інтересів і професійних схильностей (експрес-вибір)</h3>
+      <p class="exercise-meta">Позначте сфери, які викликають у вас найбільшу цікавість:</p>
+      <div class="quiz-options" id="interestBox">
+        <label><input type="checkbox" value="Людина — Людина (допомога, навчання, спілкування)"> Людина — Людина</label>
+        <label><input type="checkbox" value="Людина — Техніка (механізми, ІТ, інженерія)"> Людина — Техніка / ІТ</label>
+        <label><input type="checkbox" value="Людина — Знакова система (цифри, мови, аналітика)"> Людина — Знаки / Аналітика</label>
+        <label><input type="checkbox" value="Людина — Художній образ (дизайн, мистецтво, контент)"> Людина — Творчість / Дизайн</label>
+        <label><input type="checkbox" value="Людина — Природа (екологія, медицина, біологія)"> Людина — Природа / Медицина</label>
+      </div>
+      <button class="btn" style="margin-top:0.75rem" onclick="saveInterests()">Зберегти мої інтереси</button>
+      <div id="res-interests" class="quiz-result"></div>
+    </div>
+
+    <div class="exercise-card">
+      <h3>4. Цінності: «Що для мене важливо?»</h3>
+      <p class="exercise-meta">Оберіть до 3 ключових цінностей, на які ви хочете спиратися у своєму майбутньому:</p>
+      <div class="quiz-options" id="valuesBox">
+        <label><input type="checkbox" value="Безпека та стабільність"> Безпека та стабільність</label>
+        <label><input type="checkbox" value="Свобода та самостійність"> Свобода та самостійність</label>
+        <label><input type="checkbox" value="Розвиток і навчання"> Розвиток і навчання</label>
+        <label><input type="checkbox" value="Допомога людям"> Допомога людям</label>
+        <label><input type="checkbox" value="Творчість і самовираження"> Творчість</label>
+        <label><input type="checkbox" value="Фінансова незалежність"> Фінансова незалежність</label>
+      </div>
+      <button class="btn" style="margin-top:0.75rem" onclick="saveValues()">Зберегти мої цінності</button>
+      <div id="res-values" class="quiz-result"></div>
+    </div>
+
+    <div class="exercise-card">
+      <h3>5. Професійний профіль (за типами Дж. Голланда / RIASEC)</h3>
+      <p class="exercise-meta">Оберіть твердження, яке найбільше відгукується:</p>
+      <select id="riasecSelect">
+        <option value="Реалістичний (практичні дії, техніка, майстрування)">Люблю працювати руками, з технікою чи конкретним результатом (Реалістичний)</option>
+        <option value="Дослідницький (аналіз, наука, пошук причин)">Люблю досліджувати, аналізувати та розбиратися, як усе влаштовано (Дослідницький)</option>
+        <option value="Артистичний (дизайн, тексти, творчість)">Люблю творити, вигадувати нове й виражати ідеї (Артистичний)</option>
+        <option value="Соціальний (психологія, педагогіка, медицина)">Люблю підтримувати, навчати та взаємодіяти з людьми (Соціальний)</option>
+        <option value="Підприємницький (проєкти, лідерство, бізнес)">Люблю організовувати, переконувати та вести проєкти (Підприємницький)</option>
+        <option value="Конвенційний (порядок, облік, структурування)">Люблю чіткість, системність і роботу з даними (Конвенційний)</option>
+      </select>
+      <button class="btn" onclick="saveRiasec()">Зберегти мій професійний тип</button>
+      <div id="res-riasec" class="quiz-result"></div>
+    </div>
+  </section>
+
+  <!-- INSTITUTIONS -->
+  <section id="page-institutions" class="page-view">
+    <div class="subpage-bar">
+      <button class="btn btn-secondary" onclick="navigate('home')">← На головну</button>
+      <button class="btn btn-secondary" onclick="history.back()">Назад</button>
+    </div>
+    <div class="section-banner">
+      <h2>Пошук навчальних закладів України</h2>
+      <p>Шукайте заклади за назвою, областю або типом, зберігайте цікаві варіанти у власний кабінет та переходьте до офіційних державних реєстрів.</p>
+      <div class="resources-row">
+        <a class="btn" href="https://registry.edbo.gov.ua/" target="_blank" rel="noopener">Реєстр ЄДЕБО ↗</a>
+        <a class="btn btn-secondary" href="https://vstup.osvita.ua/" target="_blank" rel="noopener">Вступ.ОСВІТА.UA ↗</a>
+        <a class="btn btn-secondary" href="https://vstup.edbo.gov.ua/" target="_blank" rel="noopener">ЄДЕБО — Вступ ↗</a>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <div>
+        <label>Пошук за назвою / напрямом</label>
+        <input type="text" id="instSearch" placeholder="Наприклад: ІТ, медичний, Волинь..." oninput="renderInstitutions()">
+      </div>
+      <div>
+        <label>Область</label>
+        <select id="instRegion" onchange="renderInstitutions()">
+          <option value="">Усі області</option>
+          <option value="Волинська">Волинська</option>
+          <option value="Львівська">Львівська</option>
+          <option value="Київ">Київ</option>
+          <option value="Рівненська">Рівненська</option>
+          <option value="Івано-Франківська">Івано-Франківська</option>
+          <option value="Харківська">Харківська</option>
+        </select>
+      </div>
+      <div>
+        <label>Тип закладу</label>
+        <select id="instType" onchange="renderInstitutions()">
+          <option value="">Усі типи</option>
+          <option value="Університет">Університет</option>
+          <option value="Коледж">Фаховий коледж</option>
+          <option value="Профтех">Профтех (ПТУ)</option>
+        </select>
+      </div>
+    </div>
+    <div id="instList" class="cards-grid"></div>
+  </section>
+
+  <!-- CABINET -->
+  <section id="page-cabinet" class="page-view">
+    <div class="subpage-bar">
+      <button class="btn btn-secondary" onclick="navigate('home')">← На головну</button>
+      <button class="btn btn-secondary" onclick="history.back()">Назад</button>
+    </div>
+    <div class="section-banner">
+      <h2>Особистий кабінет старшокласника</h2>
+      <p>Усі ваші відповіді, результати опитувальників та обрані навчальні заклади зберігаються виключно в цьому браузері — без реєстрації, паролів і передачі на сервер.</p>
+      <div style="margin-top:1rem; display:flex; gap:0.75rem; flex-wrap:wrap; align-items:center;">
+        <input type="text" id="userNameInput" placeholder="Ваше ім’я або псевдонім" style="max-width:260px; margin:0;" oninput="saveProfileName()">
+        <button class="btn" onclick="exportData()">Завантажити мої нотатки (.json)</button>
+        <button class="btn btn-secondary" onclick="window.print()">Роздрукувати / PDF</button>
+        <button class="btn btn-accent" onclick="clearAllData()">Очистити дані</button>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <h3>Збережені вправи та опитувальники</h3>
+      <div id="cabinetEntries"><p style="color:var(--text-muted)">Поки що тут немає збережених записів. Виконайте будь-яку вправу чи опитувальник.</p></div>
+    </div>
+
+    <div class="exercise-card">
+      <h3>Обрані навчальні заклади</h3>
+      <div id="cabinetFavs"><p style="color:var(--text-muted)">Ви ще не додали жодного закладу в обране.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  «Шлях до себе» — освітньо-психологічний простір підтримки самовизначення старшокласників. Головне завдання супроводу — не написати сценарій життя наперед, а допомогти стати самостійним і відповідальним автором власного вибору.
+</footer>
+
+<script>
+  const STORAGE_KEY = 'shliakh_do_sebe_v2';
+  let store = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"name":"","entries":{},"favs":[]}');
+
+  const INSTITUTIONS = [
+    { id: 1, name: 'Волинський національний університет імені Лесі Українки', region: 'Волинська', type: 'Університет', desc: 'Психологія, педагогіка, право, ІТ, філологія, природничі науки', url: 'https://vnu.edu.ua/' },
+    { id: 2, name: 'Луцький національний технічний університет', region: 'Волинська', type: 'Університет', desc: 'Інженерія, ІТ, дизайн, архітектура, економіка', url: 'https://lntu.edu.ua/' },
+    { id: 3, name: 'Волинський медичний інститут', region: 'Волинська', type: 'Коледж', desc: 'Медсестринство, фармація, лікувальна справа', url: 'https://vmi.volyn.ua/' },
+    { id: 4, name: 'Луцьке вище професійне училище', region: 'Волинська', type: 'Профтех', desc: 'Робітничі та прикладні професії, сервіс, технології', url: 'https://lvpu.lutsk.ua/' },
+    { id: 5, name: 'Львівський національний університет імені Івана Франка', region: 'Львівська', type: 'Університет', desc: 'Гуманітарні, природничі, юридичні та ІТ-спеціальності', url: 'https://lnu.edu.ua/' },
+    { id: 6, name: 'Національний університет «Львівська політехніка»', region: 'Львівська', type: 'Університет', desc: 'ІТ, інженерія, архітектура, менеджмент', url: 'https://lpnu.ua/' },
+    { id: 7, name: 'Київський національний університет імені Тараса Шевченка', region: 'Київ', type: 'Університет', desc: 'Широкий спектр класичних, психологічних та ІТ-програм', url: 'https://knu.ua/' },
+    { id: 8, name: 'НТУУ «Київський політехнічний інститут імені Ігоря Сікорського»', region: 'Київ', type: 'Університет', desc: 'Інженерія, кібербезпека, комп’ютерні науки', url: 'https://kpi.ua/' },
+    { id: 9, name: 'Рівненський державний гуманітарний університет', region: 'Рівненська', type: 'Університет', desc: 'Педагогіка, психологія, мистецтво, історія', url: 'https://www.rshu.edu.ua/' },
+    { id: 10, name: 'Прикарпатський національний університет імені Василя Стефаника', region: 'Івано-Франківська', type: 'Університет', desc: 'Освіта, психологія, туризм, природничі науки', url: 'https://pnu.edu.ua/' },
+    { id: 11, name: 'Харківський національний університет імені В. Н. Каразіна', region: 'Харківська', type: 'Університет', desc: 'Наука, медицина, ІТ, гуманітарні спеціальності', url: 'https://karazin.ua/' }
+  ];
+
+  function persist() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+    updateCounter();
+  }
+
+  function updateCounter() {
+    const count = Object.keys(store.entries).length + store.favs.length;
+    document.getElementById('savedCount').textContent = count;
+  }
+
+  function navigate(route, push = true) {
+    document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+    const target = document.getElementById('page-' + route) || document.getElementById('page-home');
+    target.classList.add('active');
+    document.querySelectorAll('.nav-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.route === route);
+    });
+    if (push) history.pushState({ route }, '', '#' + route);
+    if (route === 'cabinet') renderCabinet();
+    if (route === 'institutions') renderInstitutions();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  window.addEventListener('popstate', () => {
+    const route = location.hash.replace('#', '') || 'home';
+    navigate(route, false);
+  });
+
+  function openTab(evt, panelId) {
+    const container = evt.target.parentElement;
+    container.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    evt.target.classList.add('active');
+    let sib = container.nextElementSibling;
+    while (sib && sib.classList.contains('tab-panel')) {
+      sib.classList.toggle('active', sib.id === panelId);
+      sib = sib.nextElementSibling;
+    }
+  }
+
+  function saveExercise(id, title) {
+    const val = document.getElementById(id).value.trim();
+    if (!val) return;
+    store.entries[id] = { title, text: val, date: new Date().toLocaleDateString('uk-UA') };
+    persist();
+    const st = document.getElementById('status-' + id);
+    if (st) st.textContent = '✓ Збережено в кабінет';
+  }
+
+  function saveExercisePair(idA, idB, key, title) {
+    const a = document.getElementById(idA).value.trim();
+    const b = document.getElementById(idB).value.trim();
+    if (!a && !b) return;
+    store.entries[key] = { title, text: `Ліва колонка: ${a || '—'}
+Права колонка: ${b || '—'}`, date: new Date().toLocaleDateString('uk-UA') };
+    persist();
+    const st = document.getElementById('status-' + key);
+    if (st) st.textContent = '✓ Збережено в кабінет';
+  }
+
+  function calcStress() {
+    const vals = ['stress1','stress2','stress3'].map(n => {
+      const el = document.querySelector(`input[name="${n}"]:checked`);
+      return el ? Number(el.value) : null;
+    });
+    if (vals.includes(null)) { alert('Будь ласка, дайте відповідь на всі 3 запитання.'); return; }
+    const sum = vals.reduce((a,b)=>a+b,0);
+    let msg = sum <= 3 ? 'Низький поточний рівень напруги. Продовжуйте берегти свій режим відпочинку.' :
+              sum <= 6 ? 'Помірна напруга. Спробуйте техніку заземлення 5–4–3–2–1 і дайте собі паузу.' :
+              'Високе відчуття перевантаження. Зараз особливо важливо зменшити тиск і за потреби поговорити з близькими чи психологом.';
+    const box = document.getElementById('res-stress');
+    box.style.display = 'block';
+    box.innerHTML = `<strong>Сума: ${sum} із 9.</strong> ${msg}`;
+    store.entries['quiz-stress'] = { title: 'Опитувальник: рівень стресу', text: `Бал: ${sum}/9. ${msg}`, date: new Date().toLocaleDateString('uk-UA') };
+    persist();
+  }
+
+  function calcResilience() {
+    const r1 = document.querySelector('input[name="res1"]:checked');
+    const r2 = document.querySelector('input[name="res2"]:checked');
+    if (!r1 || !r2) { alert('Будь ласка, оцініть обидва твердження.'); return; }
+    const avg = ((Number(r1.value) + Number(r2.value)) / 2).toFixed(1);
+    const msg = avg >= 4 ? 'Хороший поточний ресурс відновлення!' : avg >= 2.5 ? 'Середній рівень — корисно помічати маленькі перемоги щодня.' : 'Зараз ресурс може бути виснаженим. Дозвольте собі підтримку та коротші кроки.';
+    const box = document.getElementById('res-resilience');
+    box.style.display = 'block';
+    box.innerHTML = `<strong>Середній бал: ${avg} із 5.</strong> ${msg}`;
+    store.entries['quiz-resilience'] = { title: 'Опитувальник: резильєнтність', text: `Середній бал: ${avg}/5. ${msg}`, date: new Date().toLocaleDateString('uk-UA') };
+    persist();
+  }
+
+  function saveInterests() {
+    const checked = Array.from(document.querySelectorAll('#interestBox input:checked')).map(i => i.value);
+    if (!checked.length) return;
+    const box = document.getElementById('res-interests');
+    box.style.display = 'block';
+    box.innerHTML = `<strong>Ваші обрані напрями:</strong> ${checked.join('; ')}`;
+    store.entries['quiz-interests'] = { title: 'Карта інтересів', text: checked.join('; '), date: new Date().toLocaleDateString('uk-UA') };
+    persist();
+  }
+
+  function saveValues() {
+    const checked = Array.from(document.querySelectorAll('#valuesBox input:checked')).map(i => i.value);
+    if (!checked.length) return;
+    const box = document.getElementById('res-values');
+    box.style.display = 'block';
+    box.innerHTML = `<strong>Ключові цінності:</strong> ${checked.join(', ')}`;
+    store.entries['quiz-values'] = { title: 'Цінності «Що важливо?»', text: checked.join(', '), date: new Date().toLocaleDateString('uk-UA') };
+    persist();
+  }
+
+  function saveRiasec() {
+    const val = document.getElementById('riasecSelect').value;
+    const box = document.getElementById('res-riasec');
+    box.style.display = 'block';
+    box.innerHTML = `<strong>Ваш обраний тип:</strong> ${val}`;
+    store.entries['quiz-riasec'] = { title: 'Професійний тип (RIASEC)', text: val, date: new Date().toLocaleDateString('uk-UA') };
+    persist();
+  }
+
+  function renderInstitutions() {
+    const q = (document.getElementById('instSearch')?.value || '').toLowerCase();
+    const reg = document.getElementById('instRegion')?.value || '';
+    const typ = document.getElementById('instType')?.value || '';
+    const list = document.getElementById('instList');
+    const filtered = INSTITUTIONS.filter(i =>
+      (!q || i.name.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q)) &&
+      (!reg || i.region === reg) &&
+      (!typ || i.type === typ)
+    );
+    list.innerHTML = filtered.length ? filtered.map(i => {
+      const isFav = store.favs.includes(i.id);
+      return `<div class="inst-card">
+        <div>
+          <span class="badge">${i.region}</span><span class="badge">${i.type}</span>
+          <h3 style="margin-top:0.5rem;font-size:1.05rem">${i.name}</h3>
+          <p style="font-size:0.9rem;color:var(--text-muted);margin-top:0.35rem">${i.desc}</p>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.5rem">
+          <a class="btn btn-secondary" href="${i.url}" target="_blank" rel="noopener">Сайт ↗</a>
+          <button class="btn ${isFav ? 'btn-accent' : ''}" onclick="toggleFav(${i.id})">${isFav ? '★ В обраному' : '☆ Зберегти'}</button>
+        </div>
+      </div>`;
+    }).join('') : '<p style="color:var(--text-muted)">За цим фільтром закладів не знайдено. Скористайтеся реєстром ЄДЕБО вище.</p>';
+  }
+
+  function toggleFav(id) {
+    if (store.favs.includes(id)) store.favs = store.favs.filter(x => x !== id);
+    else store.favs.push(id);
+    persist();
+    renderInstitutions();
+    if (document.getElementById('page-cabinet').classList.contains('active')) renderCabinet();
+  }
+
+  function saveProfileName() {
+    store.name = document.getElementById('userNameInput').value;
+    persist();
+  }
+
+  function renderCabinet() {
+    document.getElementById('userNameInput').value = store.name || '';
+    const ent = document.getElementById('cabinetEntries');
+    const keys = Object.keys(store.entries);
+    ent.innerHTML = keys.length ? keys.map(k => {
+      const item = store.entries[k];
+      return `<div style="padding:0.75rem 0;border-bottom:1px solid var(--border)">
+        <strong>${item.title}</strong> <span style="font-size:0.82rem;color:var(--text-muted)">(${item.date})</span>
+        <div style="white-space:pre-line;margin-top:0.25rem;font-size:0.94rem">${item.text}</div>
+      </div>`;
+    }).join('') : '<p style="color:var(--text-muted)">Поки що тут немає збережених записів. Виконайте будь-яку вправу чи опитувальник.</p>';
+
+    const favs = document.getElementById('cabinetFavs');
+    const favItems = INSTITUTIONS.filter(i => store.favs.includes(i.id));
+    favs.innerHTML = favItems.length ? favItems.map(i => `
+      <div style="padding:0.65rem 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap">
+        <div><strong>${i.name}</strong> <span style="font-size:0.85rem;color:var(--text-muted)">(${i.region}, ${i.type})</span></div>
+        <button class="btn btn-secondary" onclick="toggleFav(${i.id})">Прибрати</button>
+      </div>
+    `).join('') : '<p style="color:var(--text-muted)">Ви ще не додали жодного закладу в обране.</p>';
+  }
+
+  function exportData() {
+    const blob = new Blob([JSON.stringify(store, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'shliakh-do-sebe-notes.json';
+    a.click();
+  }
+
+  function clearAllData() {
+    if (confirm('Видалити всі збережені нотатки та обрані заклади з цього браузера?')) {
+      store = { name: '', entries: {}, favs: [] };
+      persist();
+      renderCabinet();
+    }
+  }
+
+  // Init
+  updateCounter();
+  const initialRoute = location.hash.replace('#', '') || 'home';
+  navigate(initialRoute, false);
+</script>
+</body>
+</html>
